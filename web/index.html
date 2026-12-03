@@ -14,7 +14,7 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/portada-1080.webp" as="image" fetchpriority="high">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=20261203d">
+  <link rel="stylesheet" href="styles.css?v=20261203e">
 </head>
 <body>
 
@@ -27,12 +27,14 @@
   <!-- ============ CABECERA ============ -->
   <header class="topbar" id="topbar">
     <a class="topbar__logo" href="#inicio" aria-label="Bloom Coffee, volver al inicio">
-      <span class="wordmark">Bloom</span><span class="wordmark__sub">coffee &amp; brunch</span>
+      <img src="assets/img/logo-bloom.webp" width="515" height="329" alt="Bloom Coffee &amp; Brunch">
     </a>
     <div class="topbar__actions">
-      <a class="btn btn--small" href="assets/carta-bloom.pdf" target="_blank" rel="noopener">Carta</a>
+      <a class="bubble" href="https://www.instagram.com/bloom.coffee.vigo/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
+      <a class="bubble" href="https://wa.me/34640240176" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19l-4 1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a4.5 4.5 0 0 1-2.3-2.3l.9-1-1-2z"/></svg></a>
+      <a class="bubble" href="tel:+34640240176" aria-label="Llamar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a>
       <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
@@ -65,12 +67,6 @@
              width="941" height="1671" fetchpriority="high"
              alt="Mesa de brunch de Bloom Coffee: bowl de açaí, tostada de aguacate, cruasán, zumo y café con leche">
         <h1 class="sr-only">Bloom Coffee, brunch y café en Vigo</h1>
-        <div class="hero__cta">
-          <a class="btn btn--big" href="assets/carta-bloom.pdf" target="_blank" rel="noopener">Ver carta</a>
-          <a class="hero__scroll" href="#frase" aria-label="Bajar">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg>
-          </a>
-        </div>
       </div>
       <div class="hero__side hero__side--right" aria-hidden="true">
         <span class="flower flower--hero-c" data-flower="daisy"></span>
@@ -79,9 +75,11 @@
     </section>
 
     <!-- ============ 2. FRASE ============ -->
-    <section class="band" id="frase" aria-label="Brunch, café y momentos bonitos">
-      <p class="kicker">Calle Ángel Llanos 10 · Vigo</p>
-      <div class="ticker ticker--ribbon"><div class="ticker__track"><div class="ticker__set"><span class="ticker__item">Brunch</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">café</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">momentos <em>bonitos</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">tostadas</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">matcha</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">sin prisa</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg></div><div class="ticker__set" aria-hidden="true"><span class="ticker__item">Brunch</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">café</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">momentos <em>bonitos</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">tostadas</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">matcha</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">sin prisa</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg></div></div></div>
+    <section class="band" id="frase">
+      <a class="band__box" href="assets/carta-bloom.pdf" target="_blank" rel="noopener">Ver nuestra carta</a>
+      <p class="band__text">Brunch, café<br>y momentos<br>bonitos</p>
+      <span class="flower flower--band-a" data-flower="rose" aria-hidden="true"></span>
+      <span class="flower flower--band-b" data-flower="daisy" aria-hidden="true"></span>
     </section>
 
     <!-- ============ 3. CARRUSEL ============ -->
@@ -138,16 +136,18 @@
         <p class="story__p reveal">Somos de Brasil y queríamos traer un pedacito de nuestras raíces hasta aquí, dejando un pequeño sabor de Brasil en el paladar de cada persona que nos visita.</p>
         <p class="story__p reveal">Este proyecto nació con muchísimo amor, esfuerzo e ilusión, con muchas ganas de crecer y, sobre todo, de haceros sentir como en casa.</p>
       </div>
-      <div class="story__photo">
-        <div class="arch">
-          <img src="assets/img/local-barra-900.webp"
-               srcset="assets/img/local-barra-900.webp 900w, assets/img/local-barra-1600.webp 1600w"
-               sizes="(min-width: 900px) 460px, 100vw" width="1600" height="900" loading="lazy" decoding="async"
-               alt="La barra de Bloom Coffee con el rótulo rosa, la cafetera y el osito de peluche">
-        </div>
-        <span class="flower flower--story-a" data-flower="rose" aria-hidden="true"></span>
-        <span class="flower flower--story-b" data-flower="daisy" aria-hidden="true"></span>
-      </div>
+      <span class="flower flower--s1 c-fuerte" data-flower="rose" aria-hidden="true"></span>
+      <span class="flower flower--s2 c-frambuesa" data-flower="daisy" aria-hidden="true"></span>
+      <span class="flower flower--s3 c-medio" data-flower="sprig" aria-hidden="true"></span>
+      <span class="flower flower--s4 c-amarillo" data-flower="heart" aria-hidden="true"></span>
+      <span class="flower flower--s5 c-lila" data-flower="daisy" aria-hidden="true"></span>
+      <span class="flower flower--s6 c-fuerte" data-flower="rose" aria-hidden="true"></span>
+      <span class="flower flower--s7 c-frambuesa" data-flower="sprig" aria-hidden="true"></span>
+      <span class="flower flower--s8 c-medio" data-flower="daisy" aria-hidden="true"></span>
+      <span class="flower flower--s9 c-amarillo" data-flower="heart" aria-hidden="true"></span>
+      <span class="flower flower--s10 c-lila" data-flower="rose" aria-hidden="true"></span>
+      <span class="flower flower--s11 c-fuerte" data-flower="daisy" aria-hidden="true"></span>
+      <span class="flower flower--s12 c-frambuesa" data-flower="sprig" aria-hidden="true"></span>
     </section>
 
     <!-- ============ 5. CARTA ============ -->
@@ -207,10 +207,14 @@
                 loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <span class="flower flower--open" data-flower="daisy" aria-hidden="true"></span>
+      <span class="flower flower--open-b c-frambuesa" data-flower="rose" aria-hidden="true"></span>
+      <span class="flower flower--open-c c-amarillo" data-flower="sprig" aria-hidden="true"></span>
     </section>
 
     <!-- ============ 8. INSTAGRAM ============ -->
     <section class="insta" id="instagram">
+      <span class="flower flower--ig-a c-frambuesa" data-flower="rose" aria-hidden="true"></span>
+      <span class="flower flower--ig-b c-amarillo" data-flower="daisy" aria-hidden="true"></span>
       <a class="insta__head" href="https://www.instagram.com/bloom.coffee.vigo/" target="_blank" rel="noopener" aria-label="Síguenos en Instagram: @bloom.coffee.vigo, más de mil seguidores">
         <span class="insta__big" aria-hidden="true"><span>+1K</span><span>seguidores</span></span>
         <svg class="ico ico--ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
@@ -262,7 +266,7 @@
       </div>
       <span class="flower flower--finale" data-flower="rose" aria-hidden="true"></span>
       <footer class="footer">
-        <span class="wordmark wordmark--light">Bloom</span>
+        <img class="footer__logo" src="assets/img/logo-bloom.webp" width="515" height="329" alt="Bloom Coffee &amp; Brunch">
         <div class="footer__icons">
           <a href="https://www.instagram.com/bloom.coffee.vigo/" target="_blank" rel="noopener" aria-label="Instagram">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
@@ -282,6 +286,6 @@
 
   <script defer src="lib/gsap.min.js"></script>
   <script defer src="lib/ScrollTrigger.min.js"></script>
-  <script defer src="main.js?v=20261203d"></script>
+  <script defer src="main.js?v=20261203e"></script>
 </body>
 </html>

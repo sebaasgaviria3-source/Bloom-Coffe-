@@ -91,7 +91,7 @@
       else ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: draw });
       if (!reduce) {
         gsap.fromTo(el, { rotation: -5 }, {
-          rotation: 5, ease: "none",
+          rotation: 5, ease: "none", immediateRender: false,
           scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 1.2 }
         });
       }
@@ -168,7 +168,7 @@
     if (!hasGsap) return;
     var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.from(".hero__img", { scale: 1.1, duration: 1.8, ease: "power2.out" })
-      .from(".hero__cta > *", { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.5);
+      .from(".topbar__logo, .bubble, .burger", { y: -16, opacity: 0, duration: 0.8, stagger: 0.08, clearProps: "transform,opacity" }, 0.4);
     if (!reduce) {
       gsap.to(".hero__img", {
         yPercent: 8, ease: "none",
@@ -177,18 +177,19 @@
     }
   }
 
-  /* ---------- Galería: parallax suave dentro de cada foto ---------- */
+  /* ---------- Galería: cada foto entra alternando izquierda / derecha ---------- */
   function initGallery() {
-    if (!hasGsap || reduce) return;
-    $all(".slide img").forEach(function (img) {
-      gsap.fromTo(img, { yPercent: -15 }, {
-        yPercent: 0, ease: "none",
-        scrollTrigger: { trigger: img.parentNode, start: "top bottom", end: "bottom top", scrub: true }
+    if (!hasGsap) return;
+    $all(".slide").forEach(function (fig, i) {
+      gsap.from(fig, {
+        xPercent: i % 2 === 0 ? -100 : 100, opacity: 0,
+        duration: 1.1, ease: "power3.out",
+        scrollTrigger: { trigger: fig, start: "top 88%", once: true }
       });
     });
   }
 
-  /* ---------- Parallax de fotos grandes ---------- */
+  /* ---------- Parallax suave en fotos grandes ---------- */
   function initParallax() {
     if (!hasGsap || reduce) return;
     [".menu-cta__media", ".finale__media"].forEach(function (sel) {
@@ -199,13 +200,6 @@
         scrollTrigger: { trigger: el.parentNode, start: "top bottom", end: "bottom top", scrub: true }
       });
     });
-    var arch = document.querySelector(".arch img");
-    if (arch) {
-      gsap.fromTo(arch, { scale: 1.15 }, {
-        scale: 1, ease: "none",
-        scrollTrigger: { trigger: ".arch", start: "top bottom", end: "bottom 40%", scrub: true }
-      });
-    }
   }
 
   /* ---------- Líneas en movimiento: aceleran con el scroll ---------- */
