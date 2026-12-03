@@ -32,7 +32,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -206,33 +206,15 @@ em { font-style: italic; color: var(--frambuesa); }
   position: relative; z-index: 1;
 }
 
-/* ---------- 3. Carrusel a pantalla completa ---------- */
-.gallery { position: relative; background: var(--ciruela); }
-.slide {
-  position: sticky; top: 0;
-  height: 100vh; height: 100svh;
-  margin: 0;
-  overflow: hidden;
-  background: var(--ciruela);
+/* ---------- 3. Galería de fotos a todo el ancho ---------- */
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--ciruela); }
+.slide { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; background: var(--pastel); }
+.slide img { width: 100%; height: 118%; object-fit: cover; will-change: transform; }
+.slide figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 900px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slide { aspect-ratio: 1 / 1; }
 }
-.slide img {
-  width: 100%; height: 112%;
-  object-fit: cover;
-  will-change: transform;
-}
-.slide::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(74, 44, 58, .5) 0%, transparent 32%);
-  pointer-events: none;
-}
-.slide figcaption {
-  position: absolute; left: var(--gutter); bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 2;
-  display: flex; align-items: baseline; gap: 14px;
-  color: #fff;
-  font-family: var(--serif); font-size: clamp(26px, 5vw, 44px); line-height: 1;
-}
-.slide__n { font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .2em; color: var(--medio); }
-.slide__shade { position: absolute; inset: 0; background: #2a1820; opacity: 0; pointer-events: none; z-index: 1; }
 
 /* ---------- 4. Historia ---------- */
 .story {
@@ -323,14 +305,28 @@ em { font-style: italic; color: var(--frambuesa); }
 }
 
 /* ---------- 8. Instagram ---------- */
-.insta { padding: 40px 0 clamp(72px, 10vw, 120px); overflow: hidden; }
-.insta__head { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; margin-bottom: 36px; padding: 0 var(--gutter); }
-.insta__head .kicker { margin: 4px 0 0; }
-.ico--ig { width: 40px; height: 40px; color: var(--frambuesa); }
-.insta__user { font-family: var(--serif); font-size: clamp(30px, 6vw, 56px); line-height: 1.1; }
+.insta { background: var(--pastel); overflow: hidden; }
+.insta__head {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  padding: clamp(96px, 18vw, 180px) var(--gutter) clamp(72px, 12vw, 130px);
+  text-decoration: none; text-align: center;
+}
+.insta__big {
+  font-family: var(--sans); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(44px, 13vw, 190px); line-height: .92; letter-spacing: -.01em;
+  color: var(--medio); opacity: .75;
+}
+.insta__big span { display: block; }
+.ico--ig { position: absolute; left: 50%; top: 50%; width: clamp(96px, 22vw, 200px); height: clamp(96px, 22vw, 200px); transform: translate(-50%, -58%); color: var(--frambuesa); stroke-width: 1.8; }
+.insta__user {
+  margin-top: clamp(28px, 6vw, 56px);
+  font-family: var(--sans); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(14px, 3.4vw, 22px); letter-spacing: .32em; color: var(--frambuesa);
+}
 .marquee { display: flex; overflow: hidden; }
-.marquee__track { display: flex; gap: 12px; padding-right: 12px; flex: none; animation: marquee 48s linear infinite; }
-.marquee__track img { width: clamp(150px, 22vw, 260px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+.marquee__track { display: flex; flex: none; animation: marquee 60s linear infinite; }
+.marquee__track img { width: 50vw; aspect-ratio: 4 / 5; object-fit: cover; flex: none; }
+@media (min-width: 900px) { .marquee__track img { width: 25vw; } }
 @keyframes marquee { to { transform: translateX(-100%); } }
 @media (hover: hover) { .marquee:hover .marquee__track { animation-play-state: paused; } }
 

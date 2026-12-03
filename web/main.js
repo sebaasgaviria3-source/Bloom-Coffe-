@@ -177,39 +177,13 @@
     }
   }
 
-  /* ---------- Carrusel a pantalla completa ---------- */
+  /* ---------- Galería: parallax suave dentro de cada foto ---------- */
   function initGallery() {
-    var slides = $all(".slide");
-    slides.forEach(function (s) {
-      if (!s.querySelector(".slide__shade")) {
-        var sh = document.createElement("span");
-        sh.className = "slide__shade";
-        s.appendChild(sh);
-      }
-    });
     if (!hasGsap || reduce) return;
-    slides.forEach(function (slide, i) {
-      var img = slide.querySelector("img");
-      // al entrar: la foto sube un poco más despacio que la página (profundidad)
-      gsap.fromTo(img, { yPercent: -10 }, {
+    $all(".slide img").forEach(function (img) {
+      gsap.fromTo(img, { yPercent: -15 }, {
         yPercent: 0, ease: "none",
-        scrollTrigger: { trigger: slide, start: "top bottom", end: "top top", scrub: true }
-      });
-      // al ser tapada por la siguiente: se aleja y se oscurece un poco
-      var next = slides[i + 1];
-      if (next) {
-        gsap.to(slide, {
-          scale: 0.94, ease: "none",
-          scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true }
-        });
-        gsap.to(slide.querySelector(".slide__shade"), {
-          opacity: 0.55, ease: "none",
-          scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true }
-        });
-      }
-      gsap.from(slide.querySelector("figcaption"), {
-        y: 30, opacity: 0, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: slide, start: "top 45%", toggleActions: "play none none reverse" }
+        scrollTrigger: { trigger: img.parentNode, start: "top bottom", end: "bottom top", scrub: true }
       });
     });
   }
