@@ -192,11 +192,30 @@ em { font-style: italic; color: var(--frambuesa); }
 /* ---------- 2. Banda de frase ---------- */
 .band {
   position: relative;
-  padding: clamp(72px, 14vw, 140px) var(--gutter);
+  padding: clamp(64px, 11vw, 120px) 0;
   text-align: center;
   background: var(--pastel);
   overflow: hidden;
 }
+/* ---------- Líneas en movimiento ---------- */
+.ticker { overflow: hidden; position: relative; z-index: 1; }
+.ticker__track { display: flex; width: max-content; animation: ticker 28s linear infinite; }
+.ticker__set { display: flex; align-items: center; flex: none; }
+.ticker__item { white-space: nowrap; padding: 0 .35em; }
+.sep { width: .55em; height: .55em; flex: none; margin: 0 .25em; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker--ribbon {
+  background: var(--frambuesa); color: #fff;
+  font-family: var(--serif); font-size: clamp(34px, 8vw, 88px); line-height: 1;
+  padding: .28em 0;
+  transform: rotate(-3deg); margin: 0 -4vw;
+  box-shadow: 0 18px 40px -24px rgba(233, 79, 125, .8);
+}
+.ticker--ribbon em { color: var(--pastel); }
+.ticker--ribbon .sep { color: var(--medio); }
+.ticker--carta { font-family: var(--serif); font-size: clamp(88px, 22vw, 220px); line-height: 1.05; color: var(--frambuesa); margin-bottom: 18px; }
+.ticker--carta .ticker__track { animation-direction: reverse; animation-duration: 22s; }
+.ticker--carta .sep { color: var(--fuerte); width: .3em; height: .3em; margin: 0 .2em; }
 .band__quote {
   font-family: var(--serif);
   font-size: clamp(36px, 8.4vw, 92px);
@@ -220,9 +239,11 @@ em { font-style: italic; color: var(--frambuesa); }
 .story {
   position: relative;
   display: grid; gap: 48px;
-  padding: clamp(88px, 14vw, 160px) var(--gutter);
-  max-width: 1240px; margin: 0 auto;
+  padding: clamp(96px, 16vw, 170px) max(var(--gutter), calc((100% - 1240px) / 2));
+  background: var(--bg) url("assets/img/fondo-historia-700.webp") center / cover no-repeat;
+  overflow: hidden;
 }
+@media (min-width: 700px) { .story { background-image: url("assets/img/fondo-historia.webp"); } }
 .story__text { max-width: 30ch; }
 .story__p { font-size: 18px; margin: 0 0 16px; color: var(--ciruela-70); }
 .story__photo { position: relative; }
@@ -243,13 +264,13 @@ em { font-style: italic; color: var(--frambuesa); }
 /* ---------- 5. Carta ---------- */
 .menu-cta {
   position: relative;
-  padding: clamp(96px, 16vw, 180px) var(--gutter);
+  padding: clamp(80px, 13vw, 150px) 0;
   text-align: center;
   background: var(--pastel);
   overflow: hidden;
 }
 .menu-cta .title { margin-bottom: 12px; }
-.menu-cta__p { font-size: 18px; color: var(--ciruela-70); margin: 0 0 36px; }
+.menu-cta__p { font-size: 18px; color: var(--ciruela-70); margin: 0 0 36px; padding: 0 var(--gutter); }
 
 /* ---------- 6. Ambiente ---------- */
 .mood {
@@ -330,6 +351,17 @@ em { font-style: italic; color: var(--frambuesa); }
 @keyframes marquee { to { transform: translateX(-100%); } }
 @media (hover: hover) { .marquee:hover .marquee__track { animation-play-state: paused; } }
 
+/* ---------- 8b. Más fotos ---------- */
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.extra { margin: 0; overflow: hidden; aspect-ratio: 1 / 1; background: var(--pastel); }
+.extra--wide { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.extra img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+@media (hover: hover) { .extra:hover img { transform: scale(1.04); } }
+@media (min-width: 900px) {
+  .extras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .extra--wide { grid-column: auto; aspect-ratio: 1 / 1; }
+}
+
 /* ---------- 9. Final + pie ---------- */
 .finale {
   position: relative;
@@ -374,7 +406,7 @@ em { font-style: italic; color: var(--frambuesa); }
 .flower--hero-b { width: 44%; height: 36%; left: 46%; top: 10%; color: var(--medio); transform: rotate(-18deg); }
 .flower--hero-c { width: 56%; height: 42%; right: 18%; top: 14%; color: var(--fuerte); }
 .flower--hero-d { width: 26%; height: 18%; right: 34%; bottom: 14%; color: var(--frambuesa); }
-.flower--band { width: 120px; height: 160px; right: 4%; bottom: -14px; color: var(--fuerte); transform: rotate(14deg); }
+.flower--unused-band { width: 120px; height: 160px; right: 4%; bottom: -14px; color: var(--fuerte); transform: rotate(14deg); }
 .flower--story-a { width: 150px; height: 200px; left: -40px; bottom: -40px; color: var(--frambuesa); z-index: 2; }
 .flower--story-b { width: 110px; height: 150px; right: -20px; top: 10%; color: #fff; z-index: 2; }
 .flower--carta-a { width: 150px; height: 200px; left: 4%; top: 12%; color: var(--fuerte); transform: rotate(-12deg); }
@@ -387,7 +419,7 @@ em { font-style: italic; color: var(--frambuesa); }
 @media (max-width: 600px) {
   .flower--carta-a { width: 96px; height: 130px; left: -10px; top: 24px; }
   .flower--carta-b { width: 110px; height: 150px; right: -14px; }
-  .flower--band { width: 80px; height: 110px; right: -6px; }
+  .flower--unused-band { width: 80px; height: 110px; right: -6px; }
   .flower--open { display: none; }
   .flower--story-a { width: 110px; height: 150px; left: -20px; }
   .flower--finale { width: 100px; height: 140px; right: 4%; top: 12%; }
@@ -400,6 +432,7 @@ em { font-style: italic; color: var(--frambuesa); }
 
 /* Movimiento reducido: sólo se quita lo intrusivo (carrusel con zoom, cinta) */
 @media (prefers-reduced-motion: reduce) {
+  .ticker__track { animation-duration: 80s; }
   .marquee__track { animation-duration: 120s; }
   .hero__scroll svg { animation: none; }
 }

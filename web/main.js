@@ -208,6 +208,28 @@
     }
   }
 
+  /* ---------- Líneas en movimiento: aceleran con el scroll ---------- */
+  function initTickers() {
+    var anims = [];
+    $all(".ticker__track").forEach(function (t) {
+      if (t.getAnimations) anims = anims.concat(t.getAnimations());
+    });
+    if (!anims.length || reduce) return;
+    var lastY = window.scrollY, boost = 0, raf = 0;
+    function loop() {
+      boost *= 0.92;
+      var rate = 1 + Math.min(boost, 6);
+      anims.forEach(function (a) { a.playbackRate = rate; });
+      if (boost > 0.02) raf = requestAnimationFrame(loop); else { raf = 0; anims.forEach(function (a) { a.playbackRate = 1; }); }
+    }
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY;
+      boost += Math.abs(y - lastY) / 60;
+      lastY = y;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+  }
+
   function boot() {
     if (hasGsap) gsap.registerPlugin(ScrollTrigger);
     safe(mountFlowers, "flores");
@@ -216,6 +238,7 @@
     safe(initMenu, "menú");
     safe(initHero, "portada");
     safe(initGallery, "carrusel");
+    safe(initTickers, "líneas");
     safe(initParallax, "parallax");
     safe(animateFlowers, "animación flores");
     if (hasGsap) window.addEventListener("load", function () { ScrollTrigger.refresh(); });

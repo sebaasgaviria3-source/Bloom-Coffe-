@@ -14,9 +14,13 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/portada-1080.webp" as="image" fetchpriority="high">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=20261203b">
+  <link rel="stylesheet" href="styles.css?v=20261203c">
 </head>
 <body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sep" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="20" cy="20" r="4"/><path d="M20 15c-3-6-1-11 0-12 1 1 3 6 0 12M25 20c6-3 11-1 12 0-1 1-6 3-12 0M20 25c3 6 1 11 0 12-1-1-3-6 0-12M15 20c-6 3-11 1-12 0 1-1 6-3 12 0"/></g></symbol>
+  </svg>
 
   <a class="skip" href="#galeria">Saltar al contenido</a>
 
@@ -75,10 +79,9 @@
     </section>
 
     <!-- ============ 2. FRASE ============ -->
-    <section class="band" id="frase">
+    <section class="band" id="frase" aria-label="Brunch, café y momentos bonitos">
       <p class="kicker">Calle Ángel Llanos 10 · Vigo</p>
-      <p class="band__quote reveal">Brunch, café y momentos <em>bonitos</em></p>
-      <span class="flower flower--band" data-flower="sprig" aria-hidden="true"></span>
+      <div class="ticker ticker--ribbon"><div class="ticker__track"><div class="ticker__set"><span class="ticker__item">Brunch</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">café</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">momentos <em>bonitos</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">tostadas</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">matcha</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">sin prisa</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg></div><div class="ticker__set" aria-hidden="true"><span class="ticker__item">Brunch</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">café</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">momentos <em>bonitos</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">tostadas</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">matcha</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item">sin prisa</span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg></div></div></div>
     </section>
 
     <!-- ============ 3. CARRUSEL ============ -->
@@ -149,8 +152,8 @@
 
     <!-- ============ 5. CARTA ============ -->
     <section class="menu-cta" id="carta">
-      <span class="flower flower--carta-a" data-flower="sprig" aria-hidden="true"></span>
-      <h2 class="title title--xl reveal"><em>Carta</em></h2>
+      <h2 class="sr-only">Carta</h2>
+      <div class="ticker ticker--carta"><div class="ticker__track"><div class="ticker__set"><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg></div><div class="ticker__set" aria-hidden="true"><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg><span class="ticker__item"><em>Carta</em></span><svg class="sep" aria-hidden="true"><use href="#sep"/></svg></div></div></div>
       <p class="menu-cta__p reveal">Brunch, bowls, tostadas, dulces y matcha.</p>
       <a class="btn btn--big reveal" href="assets/carta-bloom.pdf" target="_blank" rel="noopener">Ver la carta completa</a>
       <span class="flower flower--carta-b" data-flower="rose" aria-hidden="true"></span>
@@ -221,6 +224,9 @@
       </a>
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
+          <img src="assets/img/ig-extra-1-hamburguesa.webp" alt="" width="480" height="600" loading="lazy">
+          <img src="assets/img/ig-extra-2-batido-fresa.webp" alt="" width="480" height="600" loading="lazy">
+          <img src="assets/img/ig-extra-3-bowl-acai.webp" alt="" width="480" height="600" loading="lazy">
           <img src="assets/img/ig-carrusel-1-gofres-fresa.webp" alt="" width="480" height="600" loading="lazy">
           <img src="assets/img/ig-local-barra.webp" alt="" width="480" height="600" loading="lazy">
           <img src="assets/img/ig-carrusel-4-matcha-rosa.webp" alt="" width="480" height="600" loading="lazy">
@@ -231,6 +237,9 @@
           <img src="assets/img/ig-carrusel-5-gofre-huevo.webp" alt="" width="480" height="600" loading="lazy">
           <img src="assets/img/ig-local-exterior.webp" alt="" width="480" height="600" loading="lazy">
         
+          <img src="assets/img/ig-extra-1-hamburguesa.webp" alt="" width="480" height="600" loading="lazy">
+          <img src="assets/img/ig-extra-2-batido-fresa.webp" alt="" width="480" height="600" loading="lazy">
+          <img src="assets/img/ig-extra-3-bowl-acai.webp" alt="" width="480" height="600" loading="lazy">
           <img src="assets/img/ig-carrusel-1-gofres-fresa.webp" alt="" width="480" height="600" loading="lazy">
           <img src="assets/img/ig-local-barra.webp" alt="" width="480" height="600" loading="lazy">
           <img src="assets/img/ig-carrusel-4-matcha-rosa.webp" alt="" width="480" height="600" loading="lazy">
@@ -242,6 +251,13 @@
           <img src="assets/img/ig-local-exterior.webp" alt="" width="480" height="600" loading="lazy">
         </div>
       </div>
+    </section>
+
+    <!-- ============ 8b. MÁS FOTOS ============ -->
+    <section class="extras" aria-label="Más de Bloom">
+      <figure class="extra extra--wide"><img src="assets/img/extra-1-hamburguesa-700.webp" srcset="assets/img/extra-1-hamburguesa-700.webp 700w, assets/img/extra-1-hamburguesa-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 100vw" width="1309" height="1201" loading="lazy" decoding="async" alt="Hamburguesa de jamón y queso en plato turquesa"></figure>
+      <figure class="extra"><img src="assets/img/extra-2-batido-fresa-700.webp" srcset="assets/img/extra-2-batido-fresa-700.webp 700w, assets/img/extra-2-batido-fresa-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 50vw" width="1232" height="612" loading="lazy" decoding="async" alt="Batido de fresa con nata y una fresa"></figure>
+      <figure class="extra"><img src="assets/img/extra-3-bowl-acai-700.webp" sizes="(min-width: 900px) 34vw, 50vw" width="612" height="612" loading="lazy" decoding="async" alt="Bowl de açaí con granola, fresas y crema de pistacho"></figure>
     </section>
 
     <!-- ============ 9. FINAL ============ -->
@@ -279,6 +295,6 @@
 
   <script defer src="lib/gsap.min.js"></script>
   <script defer src="lib/ScrollTrigger.min.js"></script>
-  <script defer src="main.js?v=20261203b"></script>
+  <script defer src="main.js?v=20261203c"></script>
 </body>
 </html>
