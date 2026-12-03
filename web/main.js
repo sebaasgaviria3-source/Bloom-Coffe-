@@ -191,7 +191,7 @@
   /* ---------- Parallax de fotos grandes ---------- */
   function initParallax() {
     if (!hasGsap || reduce) return;
-    [".mood__media", ".finale__media"].forEach(function (sel) {
+    [".menu-cta__media", ".finale__media"].forEach(function (sel) {
       var el = document.querySelector(sel);
       if (!el) return;
       gsap.fromTo(el, { yPercent: -5 }, {
