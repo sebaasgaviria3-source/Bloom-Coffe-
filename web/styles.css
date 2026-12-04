@@ -450,12 +450,6 @@ em { font-style: italic; color: var(--frambuesa); }
   overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end;
   color: #fff;
-  /* Fundido suave con la tira de Instagram */
-  z-index: 2;
-  margin-top: calc(-1 * var(--fade));
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
-  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
-  --fade: clamp(90px, 22vh, 220px);
 }
 .finale__media { position: absolute; inset: -6% 0; }
 .finale__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
