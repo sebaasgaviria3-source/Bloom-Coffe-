@@ -7,7 +7,7 @@ Web estática de una sola página. Para publicarla, sube **todo el contenido de 
 - `lib/`: GSAP y ScrollTrigger (animaciones), ya incluidos.
 - `assets/img/`: fotos optimizadas en WebP.
 - `assets/fonts/`: Poppins y Bodoni Moda (sustituta de Athene).
-- `assets/carta-bloom.pdf`: carta de prueba. Sustitúyela por la carta real con el mismo nombre.
+- `assets/carta-bloom.pdf`: la carta (2 páginas). Para actualizarla, sustitúyela por la nueva con el mismo nombre.
 - `aviso-legal.html`: falta completar los datos del titular.
 
 ## Cambios habituales
