@@ -115,9 +115,8 @@ em { font-style: italic; color: var(--frambuesa); }
   padding: calc(10px + env(safe-area-inset-top)) var(--gutter) 10px;
   transition: background-color .35s var(--ease-out), box-shadow .35s var(--ease-out);
 }
-.topbar__logo { display: block; line-height: 0; padding: 6px 12px; border-radius: 999px; background: rgba(255, 247, 245, .88); box-shadow: 0 4px 18px rgba(74, 44, 58, .12); transition: background .3s, box-shadow .3s; }
-.topbar.is-scrolled .topbar__logo { background: transparent; box-shadow: none; padding: 0; }
-.topbar__logo img { width: clamp(84px, 22vw, 120px); height: auto; }
+.topbar__logo { display: block; line-height: 0; }
+.topbar__logo img { width: clamp(84px, 22vw, 120px); height: auto; filter: drop-shadow(0 1px 2px rgba(74, 44, 58, .35)); }
 .topbar.is-scrolled { background: rgba(255, 247, 245, .92); box-shadow: 0 1px 0 rgba(242, 127, 159, .25); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .topbar.is-scrolled .topbar__logo img { width: clamp(80px, 20vw, 108px); filter: none; }
 .topbar__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
@@ -451,6 +450,12 @@ em { font-style: italic; color: var(--frambuesa); }
   overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end;
   color: #fff;
+  /* Fundido suave con la tira de Instagram */
+  z-index: 2;
+  margin-top: calc(-1 * var(--fade));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
+  --fade: clamp(90px, 22vh, 220px);
 }
 .finale__media { position: absolute; inset: -6% 0; }
 .finale__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
