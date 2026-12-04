@@ -428,7 +428,7 @@ em { font-style: italic; color: var(--frambuesa); }
   font-size: clamp(14px, 3.4vw, 22px); letter-spacing: .32em; color: var(--frambuesa);
 }
 .marquee { display: flex; overflow: hidden; }
-.marquee__track { display: flex; flex: none; animation: marquee 60s linear infinite; }
+.marquee__track { display: flex; flex: none; animation: marquee 90s linear infinite; }
 .marquee__track img { width: 50vw; aspect-ratio: 4 / 5; object-fit: cover; flex: none; }
 @media (min-width: 900px) { .marquee__track img { width: 25vw; } }
 @keyframes marquee { to { transform: translateX(-100%); } }
