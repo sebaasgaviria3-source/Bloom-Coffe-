@@ -527,3 +527,19 @@ em { font-style: italic; color: var(--frambuesa); }
   .flower--ig-a { top: 40%; left: 1%; width: 54px; height: 76px; }
   .flower--ig-b { top: 38%; right: 1%; width: 50px; height: 70px; }
 }
+
+/* ---------- Datos en directo desde el panel (live.js) ---------- */
+.notice {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 60; width: min(92vw, 560px);
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+  padding: 12px 12px 12px 20px; border-radius: 999px;
+  background: var(--frambuesa); color: var(--white); font-weight: 500; font-size: 15px;
+  box-shadow: 0 10px 30px rgba(74, 44, 58, .25);
+}
+.notice button { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.2); color: inherit; cursor: pointer; font-size: 14px; }
+.hours__now { justify-self: start; font-size: 12px; font-weight: 500; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; background: var(--pastel); color: var(--frambuesa); }
+.hours__now--open { background: #E3F4EA; color: #1F7A4D; }
+.hours__now--closed { background: #F3ECEF; color: var(--ciruela); }
+.hours__exc { font-size: 13px; color: var(--frambuesa); }
+.menu-cta__online { display: block; width: fit-content; margin: 16px auto 0; color: #fff; font-size: 15px; text-shadow: 0 1px 10px rgba(42, 24, 32, .6); text-underline-offset: 4px; position: relative; z-index: 2; }

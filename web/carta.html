@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carta · Bloom Coffee & Brunch, Vigo</title>
+  <meta name="description" content="La carta de Bloom Coffee & Brunch en Vigo: tostadas, gofres, crepes, cafés, infusiones y dulces, con alérgenos.">
+  <meta name="theme-color" content="#FFF7F5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261204h">
+  <style>
+    body { background: var(--bg); }
+    .carta { max-width: 760px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) var(--gutter) 80px; }
+    .carta__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+    .carta__top img { width: 110px; height: auto; }
+    .carta__top a { color: var(--ciruela); font-size: 14px; }
+    .carta h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 12vw, 84px); line-height: 1; margin: 0 0 8px; color: var(--frambuesa); }
+    .carta__intro { color: var(--ciruela-70); margin: 0 0 28px; }
+    .carta__nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; margin-bottom: 12px; position: sticky; top: 0; background: var(--bg); z-index: 2; scrollbar-width: none; }
+    .carta__nav a { flex: none; text-decoration: none; color: var(--ciruela); border: 1.5px solid var(--medio); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+    .carta__cat { margin-top: 36px; scroll-margin-top: 70px; }
+    .carta__cat h2 { font-family: var(--sans); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 18px; color: var(--frambuesa); margin: 0 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--medio); }
+    .carta__cat > p { margin: 6px 0 0; color: var(--ciruela-70); font-size: 14px; }
+    .dish { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px dashed var(--medio); }
+    .dish img { width: 76px; height: 76px; object-fit: cover; border-radius: 14px; flex: none; }
+    .dish__body { flex: 1; min-width: 0; }
+    .dish__head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .dish__name { font-weight: 500; font-size: 17px; margin: 0; }
+    .dish__price { font-weight: 500; white-space: nowrap; color: var(--frambuesa); }
+    .dish__desc { margin: 4px 0 0; color: var(--ciruela-70); font-size: 14px; }
+    .dish__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; background: var(--pastel); color: var(--frambuesa); }
+    .tag--out { background: #F3ECEF; color: var(--ciruela); }
+    .tag--al { background: transparent; border: 1px solid var(--medio); color: var(--ciruela-70); text-transform: none; letter-spacing: 0; }
+    .dish--out .dish__name, .dish--out .dish__price { opacity: .5; text-decoration: line-through; }
+    .carta__pdf { display: inline-flex; margin-top: 40px; }
+    .carta__legal { margin-top: 32px; font-size: 13px; color: var(--ciruela-70); }
+    .carta__msg { padding: 40px 0; text-align: center; color: var(--ciruela-70); }
+  </style>
+</head>
+<body>
+  <main class="carta">
+    <div class="carta__top">
+      <a href="./" aria-label="Volver a la web de Bloom"><img src="assets/img/logo-bloom.webp" width="600" height="388" alt="Bloom Coffee &amp; Brunch"></a>
+      <a href="./">← Volver</a>
+    </div>
+    <h1>Carta</h1>
+    <p class="carta__intro">Brunch, café y momentos bonitos. Pregúntanos por cualquier alérgeno.</p>
+    <nav class="carta__nav" id="nav" aria-label="Secciones de la carta"></nav>
+    <div id="menu"><p class="carta__msg">Cargando la carta…</p></div>
+    <a class="btn carta__pdf" id="pdf" href="assets/carta-bloom.pdf" target="_blank" rel="noopener">Descargar la carta (PDF)</a>
+    <p class="carta__legal">Información sobre alérgenos según el Reglamento (UE) 1169/2011. Si tienes una alergia o intolerancia, avísanos antes de pedir.</p>
+  </main>
+
+  <script src="config.js?v=20261204a"></script>
+  <script src="live.js?v=20261204a"></script>
+  <script>
+  (function () {
+    var AL = { gluten: "Gluten", crustaceos: "Crustáceos", huevos: "Huevos", pescado: "Pescado", cacahuetes: "Cacahuetes", soja: "Soja",
+      lacteos: "Lácteos", frutos_cascara: "Frutos de cáscara", apio: "Apio", mostaza: "Mostaza", sesamo: "Sésamo", sulfitos: "Sulfitos",
+      altramuces: "Altramuces", moluscos: "Moluscos" };
+    var TAGS = { recomendado: "Recomendado", novedad: "Novedad", vegetariano: "Vegetariano", sin_gluten: "Sin gluten", vegano: "Vegano" };
+    var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var slug = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-"); };
+    var price = function (n) { return n == null ? "" : Number(n).toLocaleString("es-ES", { style: "currency", currency: "EUR" }); };
+    var menu = document.getElementById("menu");
+    var noData = function () {
+      menu.innerHTML = '<p class="carta__msg">La carta online no está disponible ahora mismo. Puedes ver la carta en PDF.</p>';
+      document.getElementById("nav").remove();
+    };
+    if (!window.bloomLive) return noData();
+    window.bloomLive.then(function (d) {
+      if (!d || !d.menu) return noData();
+      var cats = d.menu.filter(function (c) { return c.products.length; });
+      if (!cats.length) return noData();
+      document.getElementById("nav").innerHTML = cats.map(function (c) { return '<a href="#' + slug(c.name) + '">' + esc(c.name) + "</a>"; }).join("");
+      menu.innerHTML = cats.map(function (c) {
+        return '<section class="carta__cat" id="' + slug(c.name) + '"><h2>' + esc(c.name) + "</h2>" + (c.description ? "<p>" + esc(c.description) + "</p>" : "") +
+          c.products.map(function (p) {
+            var tags = (p.sold_out ? ['<span class="tag tag--out">Agotado hoy</span>'] : [])
+              .concat(p.tags.map(function (t) { return '<span class="tag">' + (TAGS[t] || t) + "</span>"; }))
+              .concat(p.allergens.map(function (a) { return '<span class="tag tag--al">' + (AL[a] || a) + "</span>"; }));
+            return '<article class="dish' + (p.sold_out ? " dish--out" : "") + '">' +
+              (p.photo_url ? '<img src="' + esc(p.photo_url) + '" alt="" loading="lazy">' : "") +
+              '<div class="dish__body"><div class="dish__head"><h3 class="dish__name">' + esc(p.name) + "</h3>" +
+              (p.price != null ? '<span class="dish__price">' + price(p.price) + "</span>" : "") + "</div>" +
+              (p.description ? '<p class="dish__desc">' + esc(p.description) + "</p>" : "") +
+              (tags.length ? '<div class="dish__tags">' + tags.join("") + "</div>" : "") + "</div></article>";
+          }).join("") + "</section>";
+      }).join("");
+    });
+  })();
+  </script>
+</body>
+</html>
