@@ -417,7 +417,7 @@ em { font-style: italic; color: var(--frambuesa); }
 }
 .insta__big {
   font-family: var(--sans); font-weight: 800; text-transform: uppercase;
-  font-size: clamp(44px, 13vw, 190px); line-height: .92; letter-spacing: -.01em;
+  font-size: clamp(40px, 11.5vw, 150px); line-height: 1.04; letter-spacing: -.01em;
   color: var(--medio); opacity: .75;
 }
 .insta__big span { display: block; }
@@ -524,3 +524,7 @@ em { font-style: italic; color: var(--frambuesa); }
 .legal { max-width: 680px; margin: 0 auto; padding: 64px var(--gutter); }
 .legal .wordmark { text-decoration: none; display: inline-block; margin-bottom: 40px; }
 .legal p { color: var(--ciruela-70); }
+@media (max-width: 640px) {
+  .flower--ig-a { top: 40%; left: 1%; width: 54px; height: 76px; }
+  .flower--ig-b { top: 38%; right: 1%; width: 50px; height: 70px; }
+}
