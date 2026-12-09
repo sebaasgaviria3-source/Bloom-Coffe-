@@ -46,7 +46,7 @@ html_doc = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><title
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:Poppins,sans-serif;color:#6E1D40}}
 .page{{width:210mm;height:297mm;padding:11mm 11mm 9mm;position:relative;overflow:hidden;page-break-after:always;
- background:#FCE6EE radial-gradient(circle at 12% 8%,#F9D3DF 0,transparent 32%) , radial-gradient(circle at 92% 96%,#F9D3DF 0,transparent 30%);display:flex;flex-direction:column}}
+ background:radial-gradient(circle at 12% 8%,#F9D3DF 0,transparent 32%),radial-gradient(circle at 92% 96%,#F9D3DF 0,transparent 30%),#FCE6EE;display:flex;flex-direction:column}}
 .page::after{{content:"";position:absolute;inset:5mm;border:1px solid #F2B6C8;border-radius:6mm;pointer-events:none}}
 header{{display:flex;align-items:center;justify-content:center;gap:6mm;margin:2mm 0 6mm}}
 header img{{width:34mm;height:auto}}
