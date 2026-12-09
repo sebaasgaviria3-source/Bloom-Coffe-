@@ -10,7 +10,7 @@ El panel está en `web/admin/` y guarda los datos en **Supabase** (base de datos
 En el menú de la izquierda, **SQL Editor** → **New query**. Copia y pega cada archivo de esta carpeta, en este orden, y pulsa **Run** después de cada uno:
 
 1. `01_esquema.sql` (tablas, permisos y seguridad)
-2. `02_carta_inicial.sql` (Bloom, horario de invierno y la carta actual: 10 categorías y 42 productos; solo la bollería lleva precio)
+2. `02_carta_inicial.sql` (Bloom, horario de invierno y la carta actual: 9 categorías y 42 productos con sus precios; solo el bizcocho de chocolate queda sin precio)
 3. `03_almacen_fotos.sql` (carpeta para fotos y PDF)
 
 Se pueden volver a ejecutar sin miedo: no duplican nada.

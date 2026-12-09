@@ -1,0 +1,215 @@
+[
+ {
+  "cat": "Cafés y chocolates",
+  "items": [
+   {
+    "name": "Café solo",
+    "price": "1,40"
+   },
+   {
+    "name": "Cortado",
+    "price": "1,50"
+   },
+   {
+    "name": "Café con leche pequeño",
+    "price": "1,60"
+   },
+   {
+    "name": "Café con leche grande",
+    "price": "1,70"
+   },
+   {
+    "name": "Americano",
+    "price": "1,60"
+   },
+   {
+    "name": "Chocolate",
+    "price": "3,00"
+   },
+   {
+    "name": "Café bombón",
+    "price": "2,80"
+   },
+   {
+    "name": "Capuchino",
+    "price": "2,80"
+   },
+   {
+    "name": "Chocolate con churros pequeño",
+    "price": "3,20"
+   },
+   {
+    "name": "Chocolate con churros grande",
+    "price": "3,80"
+   }
+  ]
+ },
+ {
+  "cat": "Infusiones",
+  "items": [
+   {
+    "name": "Té negro",
+    "price": "1,70"
+   },
+   {
+    "name": "Té verde",
+    "price": "1,70"
+   },
+   {
+    "name": "Té rojo",
+    "price": "1,70"
+   },
+   {
+    "name": "Jengibre y limón",
+    "price": "1,70"
+   },
+   {
+    "name": "Mojito",
+    "price": "1,70"
+   },
+   {
+    "name": "Tila",
+    "price": "1,70"
+   },
+   {
+    "name": "Menta poleo",
+    "price": "1,70"
+   },
+   {
+    "name": "Manzanilla",
+    "price": "1,70"
+   },
+   {
+    "name": "Frutos rojos",
+    "price": "1,70"
+   },
+   {
+    "name": "Red Velvet",
+    "price": "1,70"
+   },
+   {
+    "name": "Piña Colada",
+    "price": "1,70"
+   }
+  ]
+ },
+ {
+  "cat": "Tapas",
+  "items": [
+   {
+    "name": "Patatas fritas con huevos rotos y jamón serrano",
+    "price": "8,50"
+   },
+   {
+    "name": "Huevos revueltos con bacon",
+    "price": "8,70"
+   }
+  ]
+ },
+ {
+  "cat": "Sándwiches y hamburguesas",
+  "items": [
+   {
+    "name": "Sándwich mixto",
+    "price": "3,60"
+   },
+   {
+    "name": "Hamburguesa completa",
+    "price": "7,20"
+   },
+   {
+    "name": "Hamburguesa de carne y queso",
+    "price": "6,00"
+   }
+  ]
+ },
+ {
+  "cat": "Gofres y crepes",
+  "items": [
+   {
+    "name": "Gofre de fresa, nata y Nutella",
+    "price": "5,50"
+   },
+   {
+    "name": "Crepe de fresa, nata y Nutella",
+    "price": "6,50"
+   }
+  ]
+ },
+ {
+  "cat": "Tostadas",
+  "items": [
+   {
+    "name": "Tostada de aguacate y jamón",
+    "price": "6,20"
+   },
+   {
+    "name": "Tostada de aguacate, huevo revuelto y bacon",
+    "price": "8,20"
+   },
+   {
+    "name": "Tostada de tomate",
+    "price": "4,20"
+   },
+   {
+    "name": "Tostada de fresa y nata",
+    "price": "5,50"
+   },
+   {
+    "name": "Tostada de Nutella, plátano y fresas",
+    "price": "7,20"
+   },
+   {
+    "name": "Tostada de pistacho, plátano y fresas",
+    "price": "7,50"
+   }
+  ]
+ },
+ {
+  "cat": "Raciones",
+  "items": [
+   {
+    "name": "Ración de patatas",
+    "price": "4,50"
+   },
+   {
+    "name": "Gambas empanadas",
+    "price": "6,50"
+   },
+   {
+    "name": "Ración de churros",
+    "price": "2,30"
+   }
+  ]
+ },
+ {
+  "cat": "Dulces",
+  "items": [
+   {
+    "name": "Pastel de Brasil",
+    "price": "7,50"
+   },
+   {
+    "name": "Bizcocho de chocolate",
+    "price": null
+   }
+  ]
+ },
+ {
+  "cat": "Bollería",
+  "items": [
+   {
+    "name": "Croissant",
+    "price": "1,80"
+   },
+   {
+    "name": "Napolitana de chocolate",
+    "price": "1,80"
+   },
+   {
+    "name": "Bollo de leche con crema",
+    "price": "2,20"
+   }
+  ]
+ }
+]

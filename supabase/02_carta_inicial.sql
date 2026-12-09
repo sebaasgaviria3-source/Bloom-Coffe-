@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Bloom · Datos iniciales: negocio, horario de invierno y carta actual.
--- Solo la bollería tiene precio. El resto queda "Sin precio" (null).
+-- Carta con precios (9-12-2026). El bizcocho de chocolate sigue "Sin precio" (null).
 -- Si la carta ya está cargada, no vuelve a cargarla.
 -- =====================================================================
 
@@ -41,8 +41,7 @@ begin
 
   for cat in
     select * from (values
-      (1, 'Tostadas'), (2, 'Tapas'), (3, 'Sándwiches y hamburguesas'), (4, 'Raciones'), (5, 'Gofres'),
-      (6, 'Crepes'), (7, 'Cafés y chocolates'), (8, 'Infusiones'), (9, 'Bollería'), (10, 'Dulces')
+      (1, 'Tapas'), (2, 'Sándwiches y hamburguesas'), (3, 'Gofres y crepes'), (4, 'Tostadas'), (5, 'Raciones'), (6, 'Cafés y chocolates'), (7, 'Infusiones'), (8, 'Bollería'), (9, 'Dulces')
     ) as c(pos, name)
   loop
     insert into public.categories(business_id, name, position) values (bid, cat.name, cat.pos)
@@ -50,47 +49,47 @@ begin
     ppos := 0;
     for prod in
       select p.name, p.descr, p.price from (values
-        ('Tostadas', 'Tostada de fresa y nata', 'Pan tostado acompañado de fresas y nata.', null::numeric),
-        ('Tostadas', 'Tostada de aguacate y jamón', 'Pan tostado con aguacate y jamón.', null),
-        ('Tostadas', 'Tostada de aguacate, huevo revuelto y bacon', 'Pan tostado con aguacate, huevo revuelto y bacon.', null),
-        ('Tostadas', 'Tostada de Nutella, plátano y fresas', 'Pan tostado untado con Nutella, acompañado de plátano y fresas.', null),
-        ('Tostadas', 'Tostada de pistacho, plátano y fresas', 'Pan tostado con crema de pistacho, plátano y fresas.', null),
-        ('Tostadas', 'Tostada de tomate', 'Pan tostado acompañado de tomate.', null),
-        ('Tapas', 'Patatas fritas con huevos rotos y jamón serrano', 'Patatas fritas acompañadas de huevos rotos y jamón serrano.', null),
-        ('Tapas', 'Huevos revueltos con bacon', 'Huevos revueltos acompañados de bacon.', null),
-        ('Sándwiches y hamburguesas', 'Sándwich mixto', 'Sándwich caliente de jamón York y queso fundido.', null),
-        ('Sándwiches y hamburguesas', 'Hamburguesa completa', 'Hamburguesa acompañada de lechuga, tomate, jamón York, queso, cebolla y bacon.', null),
-        ('Sándwiches y hamburguesas', 'Hamburguesa de carne y queso', 'Hamburguesa de carne acompañada de queso fundido.', null),
-        ('Raciones', 'Ración de patatas', 'Patatas fritas doradas y crujientes.', null),
-        ('Raciones', 'Gambas empanadas', 'Gambas cubiertas de un rebozado crujiente.', null),
-        ('Raciones', 'Ración de churros', 'Churros recién preparados, ideales para acompañar con chocolate.', null),
-        ('Gofres', 'Gofre de fresa, nata y Nutella', 'Gofre acompañado de fresas frescas, nata y Nutella.', null),
-        ('Crepes', 'Crepe de fresa, nata y Nutella', 'Crepe dulce relleno y acompañado de fresas, nata y Nutella.', null),
-        ('Cafés y chocolates', 'Café solo', '', null),
-        ('Cafés y chocolates', 'Cortado', '', null),
-        ('Cafés y chocolates', 'Café con leche pequeño', '', null),
-        ('Cafés y chocolates', 'Café con leche grande', '', null),
-        ('Cafés y chocolates', 'Americano', '', null),
-        ('Cafés y chocolates', 'Chocolate', '', null),
-        ('Cafés y chocolates', 'Café bombón', '', null),
-        ('Cafés y chocolates', 'Capuchino', '', null),
-        ('Cafés y chocolates', 'Chocolate con churros pequeño', '', null),
-        ('Cafés y chocolates', 'Chocolate con churros grande', '', null),
-        ('Infusiones', 'Té negro', '', null),
-        ('Infusiones', 'Té verde', '', null),
-        ('Infusiones', 'Té rojo', '', null),
-        ('Infusiones', 'Jengibre y limón', '', null),
-        ('Infusiones', 'Mojito', '', null),
-        ('Infusiones', 'Tila', '', null),
-        ('Infusiones', 'Menta poleo', '', null),
-        ('Infusiones', 'Manzanilla', '', null),
-        ('Infusiones', 'Frutos rojos', '', null),
-        ('Infusiones', 'Red Velvet', '', null),
-        ('Infusiones', 'Piña Colada', '', null),
+        ('Tapas', 'Patatas fritas con huevos rotos y jamón serrano', 'Patatas fritas acompañadas de huevos rotos y jamón serrano.', 8.50::numeric),
+        ('Tapas', 'Huevos revueltos con bacon', 'Huevos revueltos acompañados de bacon.', 8.70),
+        ('Sándwiches y hamburguesas', 'Sándwich mixto', 'Sándwich caliente de jamón York y queso fundido.', 3.60),
+        ('Sándwiches y hamburguesas', 'Hamburguesa completa', 'Hamburguesa acompañada de lechuga, tomate, jamón York, queso, cebolla y bacon.', 7.20),
+        ('Sándwiches y hamburguesas', 'Hamburguesa de carne y queso', 'Hamburguesa de carne acompañada de queso fundido.', 6.00),
+        ('Gofres y crepes', 'Gofre de fresa, nata y Nutella', 'Gofre acompañado de fresas frescas, nata y Nutella.', 5.50),
+        ('Gofres y crepes', 'Crepe de fresa, nata y Nutella', 'Crepe dulce relleno y acompañado de fresas, nata y Nutella.', 6.50),
+        ('Tostadas', 'Tostada de aguacate y jamón', 'Pan tostado con aguacate y jamón.', 6.20),
+        ('Tostadas', 'Tostada de aguacate, huevo revuelto y bacon', 'Pan tostado con aguacate, huevo revuelto y bacon.', 8.20),
+        ('Tostadas', 'Tostada de tomate', 'Pan tostado acompañado de tomate.', 4.20),
+        ('Tostadas', 'Tostada de fresa y nata', 'Pan tostado acompañado de fresas y nata.', 5.50),
+        ('Tostadas', 'Tostada de Nutella, plátano y fresas', 'Pan tostado untado con Nutella, acompañado de plátano y fresas.', 7.20),
+        ('Tostadas', 'Tostada de pistacho, plátano y fresas', 'Pan tostado con crema de pistacho, plátano y fresas.', 7.50),
+        ('Raciones', 'Ración de patatas', 'Patatas fritas doradas y crujientes.', 4.50),
+        ('Raciones', 'Gambas empanadas', 'Gambas cubiertas de un rebozado crujiente.', 6.50),
+        ('Raciones', 'Ración de churros', 'Churros recién preparados, ideales para acompañar con chocolate.', 2.30),
+        ('Cafés y chocolates', 'Café solo', '', 1.40),
+        ('Cafés y chocolates', 'Cortado', '', 1.50),
+        ('Cafés y chocolates', 'Café con leche pequeño', '', 1.60),
+        ('Cafés y chocolates', 'Café con leche grande', '', 1.70),
+        ('Cafés y chocolates', 'Americano', '', 1.60),
+        ('Cafés y chocolates', 'Chocolate', '', 3.00),
+        ('Cafés y chocolates', 'Café bombón', '', 2.80),
+        ('Cafés y chocolates', 'Capuchino', '', 2.80),
+        ('Cafés y chocolates', 'Chocolate con churros pequeño', '', 3.20),
+        ('Cafés y chocolates', 'Chocolate con churros grande', '', 3.80),
+        ('Infusiones', 'Té negro', '', 1.70),
+        ('Infusiones', 'Té verde', '', 1.70),
+        ('Infusiones', 'Té rojo', '', 1.70),
+        ('Infusiones', 'Jengibre y limón', '', 1.70),
+        ('Infusiones', 'Mojito', '', 1.70),
+        ('Infusiones', 'Tila', '', 1.70),
+        ('Infusiones', 'Menta poleo', '', 1.70),
+        ('Infusiones', 'Manzanilla', '', 1.70),
+        ('Infusiones', 'Frutos rojos', '', 1.70),
+        ('Infusiones', 'Red Velvet', '', 1.70),
+        ('Infusiones', 'Piña Colada', '', 1.70),
         ('Bollería', 'Croissant', '', 1.80),
         ('Bollería', 'Napolitana de chocolate', '', 1.80),
         ('Bollería', 'Bollo de leche con crema', '', 2.20),
-        ('Dulces', 'Pastel de Brasil', '', null),
+        ('Dulces', 'Pastel de Brasil', '', 7.50),
         ('Dulces', 'Bizcocho de chocolate', '', null)
       ) as p(cat, name, descr, price)
       where p.cat = cat.name
