@@ -13,6 +13,8 @@ ICONS = {
  "dulces": f'<svg viewBox="0 0 100 70"><g {S}><ellipse cx="50" cy="60" rx="38" ry="7"/><path d="M24 54V34l52-12v32z"/><path d="M24 34c10-3 40-12 52-12"/><path d="M24 44c14-2 38-8 52-10"/><path d="M24 34c0 6 4 4 6 8 2-4 6-4 8 0 2-4 6-5 8-1 2-4 6-5 8-1 2-4 6-5 8-1 2-3 6-5 8-3"/><path d="M60 16c0-6 8-6 8 0s-8 8-8 0z"/><path d="M64 10v-4"/></g></svg>',
  "bolleria": f'<svg viewBox="0 0 120 70"><g {S}><path d="M10 52c8-22 30-38 50-38s42 16 50 38c-8 6-18 2-22-4-6 6-16 8-28 8s-22-2-28-8c-4 6-14 10-22 4z"/><path d="M38 18c4 10 6 22 4 38M60 14v42M82 18c-4 10-6 22-4 38"/><path d="M22 30c6 6 8 14 8 22M98 30c-6 6-8 14-8 22"/><ellipse cx="60" cy="62" rx="52" ry="5"/></g></svg>',
 }
+ILL = "file:///home/claude/bloom-coffe-/carta/ilustraciones/"
+ICONS = {k: f'<img src="{ILL}{k}.png" alt="">' for k in ICONS}
 DATA = [
  ("Cafés y chocolates","cafe",[("Café solo","1,40"),("Cortado","1,50"),("Café con leche pequeño","1,60"),("Café con leche grande","1,70"),("Americano","1,60"),("Chocolate","3,00"),("Café bombón","2,80"),("Capuchino","2,80"),("Chocolate con churros pequeño","3,20"),("Chocolate con churros grande","3,80")]),
  ("Infusiones","infusion",[(n,"1,70") for n in ["Té negro","Té verde","Té rojo","Jengibre y limón","Mojito","Tila","Menta poleo","Manzanilla","Frutos rojos","Red Velvet","Piña Colada"]]),
@@ -55,11 +57,11 @@ header img{{width:34mm;height:auto}}
 .brand .s{{font-family:Bodoni;font-size:13pt;letter-spacing:.35em;text-transform:uppercase;color:#B3285E;margin-top:1mm}}
 .brand .u{{font-size:7.5pt;letter-spacing:.32em;text-transform:uppercase;margin-top:2mm;color:#C25480}}
 .lg{{width:16mm;color:#E58AA8}} .lg.r{{transform:scaleX(-1)}} .leaf{{width:100%;display:block}}
-.grid{{display:grid;grid-template-columns:1fr 1fr;gap:5mm;flex:1}}
+.grid{{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm;flex:1}}
 .card{{background:#fff;border:1px solid #F6C9D7;border-radius:5mm;padding:4mm 5mm 4.5mm;position:relative;box-shadow:0 1.5mm 4mm rgba(214,90,135,.08);display:flex;flex-direction:column}}
 .card--wide{{grid-column:1/-1}}
-.ill{{color:#C9457A;height:22mm;display:flex;justify-content:center;margin-bottom:1mm}}
-.ill svg{{height:100%;width:auto}}
+.ill{{color:#C9457A;height:25mm;display:flex;justify-content:center;margin-bottom:1mm}}
+.ill svg,.ill img{{height:100%;width:auto;object-fit:contain}}
 .card h2{{margin:0 0 3mm;text-align:center}}
 .card h2 span{{display:inline-block;background:#F9D3DF;color:#9E2052;font:500 8.5pt Poppins;letter-spacing:.2em;text-transform:uppercase;padding:1.4mm 4.5mm;border-radius:99px}}
 ul{{list-style:none;margin:0;padding:0;display:grid;gap:1.6mm}}
@@ -68,7 +70,7 @@ li .n{{max-width:78%}}
 li .d{{flex:1;border-bottom:1px dotted #E9A3BA;transform:translateY(-1mm);min-width:4mm}}
 li .p{{font-family:Bodoni;font-weight:500;font-size:10pt;color:#B3285E;white-space:nowrap}}
 .card--wide{{flex-direction:row;align-items:center;gap:8mm;padding:5mm 9mm}}
-.card--wide .ill{{height:30mm;margin:0;flex:none}}
+.card--wide .ill{{height:34mm;margin:0;flex:none}}
 .card--wide .body{{flex:1}} .card--wide h2{{text-align:left}}
 .thanks{{margin-top:5mm;text-align:center;background:#fff;border:1px solid #F6C9D7;border-radius:5mm;padding:7mm 8mm}}
 .thanks .big{{font-family:Bodoni;font-style:italic;font-size:30pt;color:#B3285E;line-height:1}}
